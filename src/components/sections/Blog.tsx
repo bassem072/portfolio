@@ -45,20 +45,20 @@ export function Blog() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  // REPLACE THIS WITH YOUR ACTUAL MEDIUM USERNAME!
+  // Public Medium profile.
   const mediumUsername = "@bassemelsayd072";
 
   useEffect(() => {
     async function fetchMediumPosts() {
       try {
         // We add a timestamp to bypass rss2json's strict 1-hour cache
-        const response = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/${mediumUsername}?t=${Date.now()}`);
+        const response = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/${mediumUsername}`);
         const data = await response.json();
 
         if (data.status === "ok" && data.items && data.items.length > 0) {
           const gradients = ["from-blue-500/20", "from-primary/20", "from-accent/20"];
 
-          const formattedPosts = data.items.slice(0, 3).map((item: any, index: number) => ({
+          const formattedPosts = data.items.slice(0, 3).map((item: { title: string; description: string; content: string; pubDate: string; categories?: string[]; link: string }, index: number) => ({
             title: item.title,
             excerpt: extractExcerpt(item.description || item.content),
             date: formatDate(item.pubDate),
@@ -116,10 +116,10 @@ export function Blog() {
             <p>Fetching latest articles from Medium...</p>
           </div>
         ) : error || posts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-zinc-500 border border-white/5 rounded-3xl bg-white/[0.02]">
+          <div className="flex flex-col items-center justify-center py-20 text-zinc-400 border border-white/5 rounded-3xl bg-white/[0.02]">
             <BookOpen className="w-8 h-8 mb-4 opacity-50" />
-            <p className="text-lg">No articles found yet.</p>
-            <p className="text-sm mt-2">Publish an article on Medium ({mediumUsername}) to see it here!</p>
+            <p className="text-lg">Article feed temporarily unavailable.</p>
+            <p className="text-sm mt-2">Visit my Medium profile using the link below.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

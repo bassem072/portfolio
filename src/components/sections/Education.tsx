@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap, MapPin, Award, ExternalLink, User } from "lucide-react";
+import { GraduationCap, MapPin, ExternalLink, User } from "lucide-react";
 
 export function Education() {
   return (
@@ -44,7 +44,7 @@ export function Education() {
                   BSc in Computer Science
                 </h3>
                 <p className="text-lg text-zinc-300 font-medium mb-6">
-                  Akhbar Elyom Academy
+                  Faculty of Science, Cairo University
                 </p>
                 
                 <div className="flex flex-col gap-4 text-zinc-400 items-center md:items-start">
@@ -54,7 +54,7 @@ export function Education() {
                   </div>
                   <div className="flex items-center font-medium">
                     <GraduationCap className="w-5 h-5 mr-3 text-zinc-500" />
-                    Oct 2018 - Jul 2022
+                    Graduated 2021
                   </div>
                 </div>
               </div>

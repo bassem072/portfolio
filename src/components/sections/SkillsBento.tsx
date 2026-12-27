@@ -1,9 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Server, LayoutTemplate, Cloud, ShieldCheck, Database, Lock, Monitor, FlaskConical, Wrench, Workflow } from "lucide-react";
+import { Server, LayoutTemplate, Cloud, Bot, Database, Lock, Monitor, FlaskConical, Wrench, Workflow } from "lucide-react";
 
 const skills = [
+  {
+    title: "Applied AI & Agentic Engineering",
+    icon: <Bot className="w-6 h-6 text-primary" />,
+    description: "Using AI agents in structured development workflows: scope and acceptance criteria, implementation, code review, automated tests, and human approval. Experience deploying applied AI workloads with AWS EKS.",
+    techs: ["LLMs", "AI Agents", "Model Context Protocol (MCP)", "Codex", "Claude Code", "Antigravity", "Cursor", "GitHub Copilot"],
+    className: "lg:col-span-2",
+  },
   {
     title: "Backend & APIs",
     icon: <Server className="w-6 h-6 text-accent" />,
@@ -29,7 +36,7 @@ const skills = [
     title: "Cloud & DevOps",
     icon: <Cloud className="w-6 h-6 text-chart-2" />,
     description: "Deploying and monitoring distributed systems with high availability.",
-    techs: ["AWS (EC2, S3, ECS, CloudWatch)", "GCP", "Docker", "Kubernetes", "GitHub Actions", "Firebase", "Supabase"],
+    techs: ["AWS (EC2, S3, ECS, EKS, CloudWatch)", "GCP", "Docker", "Kubernetes", "GitHub Actions", "Firebase", "Supabase"],
     className: "lg:col-span-1 text-[13px]",
   },
   {
@@ -43,7 +50,7 @@ const skills = [
     title: "Auth & Security",
     icon: <Lock className="w-6 h-6 text-chart-5" />,
     description: "Implementing secure authentication and safeguarding sensitive data.",
-    techs: ["OAuth2", "JWT", "RBAC", "Session Management", "HTTPS/TLS", "Data Encryption", "Healthcare Data Privacy"],
+    techs: ["OAuth2", "JWT", "RBAC", "PostgreSQL RLS", "Session Management", "HTTPS/TLS", "Data Encryption", "Healthcare Data Privacy"],
     className: "lg:col-span-1",
   },
   {
@@ -80,7 +87,7 @@ export function SkillsBento() {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold text-white font-[family-name:var(--font-space-grotesk)]"
           >
-            Technical Arsenal
+            Technical Expertise
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -89,7 +96,7 @@ export function SkillsBento() {
             transition={{ delay: 0.1 }}
             className="mt-4 text-zinc-400 max-w-2xl text-lg"
           >
-            Over 5 years of experience mastering the modern web stack. From high-performance React frontends to distributed NestJS microservices.
+            Five years of production engineering across scalable backend systems, user-facing applications, cloud infrastructure, and responsible AI-assisted delivery.
           </motion.p>
         </div>
 

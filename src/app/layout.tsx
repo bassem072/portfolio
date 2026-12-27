@@ -4,7 +4,6 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Navbar } from "@/components/Navbar";
-import { CustomCursor } from "@/components/CustomCursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,12 +21,14 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Bassem Elsayed | Senior Full Stack Engineer",
-  description: "Senior Full Stack Engineer & Technical Lead specializing in scalable microservices, NestJS, React, and high-performance cloud architectures.",
-  keywords: ["Bassem Elsayed", "Software Engineer", "Full Stack Developer", "NestJS", "React", "Next.js", "Microservices", "Egypt"],
+  metadataBase: new URL("https://portfolio-three-ivory-15.vercel.app"),
+  alternates: { canonical: "/" },
+  title: "Bassem Elsayed | Technical Lead & Senior Full-Stack Engineer",
+  description: "Technical Lead and Senior Full-Stack Engineer in Cairo. TypeScript, Node.js, NestJS, React, Next.js, cloud architecture, and applied AI.",
+  keywords: ["Bassem Elsayed", "Software Engineer", "Full Stack Developer", "NestJS", "React", "Next.js", "Microservices", "Applied AI", "AI Agents", "Technical Lead", "Egypt"],
   openGraph: {
-    title: "Bassem Elsayed | Senior Full Stack Engineer",
-    description: "Senior Full Stack Engineer & Technical Lead specializing in scalable microservices and high-performance cloud architectures.",
+    title: "Bassem Elsayed | Technical Lead & Senior Full-Stack Engineer",
+    description: "Hands-on technical leadership, full-stack engineering, cloud architecture, and applied AI.",
     type: "website",
   },
 };
@@ -48,7 +49,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <SmoothScroll>
-          <CustomCursor />
+          <a href="#home" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] bg-white text-black p-3">Skip to main content</a>
           <Navbar />
           <CommandPalette />
           {children}

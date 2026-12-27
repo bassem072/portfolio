@@ -7,15 +7,15 @@ const experiences = [
   {
     role: "Technical Lead",
     company: "Travolic",
-    date: "Apr 2025 - Present",
-    description: "Managed and mentored a team of 10+ full stack engineers. Owned system design across NestJS microservices and Next.js frontend. Standardized API contracts reducing cross-service incidents by ~30%.",
-    techs: ["NestJS", "Next.js", "RabbitMQ", "AWS"],
+    date: "Apr 2025 - Nov 2026",
+    description: "Led and mentored 10+ engineers across NestJS microservices and Next.js. Standardized API contracts, reduced cross-service incidents by ~30%, and deployed Travolic AI workloads on Amazon EKS.",
+    techs: ["NestJS", "Next.js", "RabbitMQ", "AWS EKS", "Applied AI"],
   },
   {
-    role: "Technical Lead & Founding Engineer",
+    role: "Technical Lead Engineer (Freelance)",
     company: "Epouro",
-    date: "Nov 2025 - Present",
-    description: "Led end-to-end technical delivery of a multi-tenant B2B SaaS platform. Designed subscription lifecycle with Stripe and built secure backend with OAuth2/JWT and RBAC.",
+    date: "Nov 2025 - Jul 2026",
+    description: "Led technical delivery of a multi-tenant B2B SaaS platform for Canada. Designed subscription workflows with Stripe and implemented secure full-stack features with OAuth2/JWT and RBAC.",
     techs: ["NestJS", "PostgreSQL", "Stripe", "React"],
   },
   {
@@ -26,11 +26,11 @@ const experiences = [
     techs: ["Node.js", "MongoDB", "RabbitMQ", "Docker"],
   },
   {
-    role: "Backend Engineer",
+    role: "Full-Stack Engineer",
     company: "SehaTech",
     date: "Jan 2025 - Aug 2025",
-    description: "Built secure REST APIs for healthcare management platforms with strict data privacy controls. Implemented Redis caching to reduce latency by ~15%.",
-    techs: ["Express.js", "Node.js", "Redis", "JWT"],
+    description: "Delivered healthcare insurance workflows for claims, price lists, diagnosis and medication pools, and reports. Built integrations and administrative tools with React, Node.js, Sequelize and MySQL.",
+    techs: ["React", "Node.js", "Sequelize", "MySQL"],
   },
   {
     role: "Full Stack Developer",
@@ -41,7 +41,7 @@ const experiences = [
   },
   {
     role: "Freelance Full Stack Developer",
-    company: "Independent",
+    company: "Upwork & Independent",
     date: "Aug 2020 - Oct 2023",
     description: "Delivered MERN stack web applications for international clients, covering architecture, development, AWS deployment, and production support. Applied Next.js SSR to improve SEO and page load performance on e-commerce and marketing products.",
     techs: ["React", "Next.js", "Node.js", "MongoDB", "AWS"],
@@ -74,7 +74,7 @@ export function Experience() {
 
         <div className="relative">
           {/* Glowing Center Axis Line */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2">
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2">
             <div className="absolute top-0 bottom-0 left-0 right-0 bg-gradient-to-b from-primary via-accent to-transparent opacity-50 blur-[2px]" />
           </div>
 
@@ -92,18 +92,18 @@ export function Experience() {
                   className={`relative flex flex-col md:flex-row items-start ${isEven ? 'md:flex-row-reverse' : ''}`}
                 >
                   {/* Center Node */}
-                  <div className="absolute left-8 md:left-1/2 top-0 md:top-8 w-4 h-4 rounded-full bg-[#050505] border-2 border-primary -translate-x-1/2 shadow-[0_0_15px_rgba(0,243,255,0.6)] z-10">
+                  <div className="absolute left-4 md:left-1/2 top-0 md:top-8 w-4 h-4 rounded-full bg-[#050505] border-2 border-primary -translate-x-1/2 shadow-[0_0_15px_rgba(0,243,255,0.6)] z-10">
                     <div className="absolute inset-[-4px] rounded-full border border-primary/30 animate-ping" />
                   </div>
 
                   {/* Content Card */}
-                  <div className={`ml-20 md:ml-0 w-[calc(100%-5rem)] md:w-[calc(50%-3rem)] ${isEven ? 'md:pl-12' : 'md:pr-12'}`}>
-                    <div className="group relative bg-white/[0.02] border border-white/10 rounded-3xl p-6 md:p-8 hover:bg-white/[0.04] transition-colors overflow-hidden flex flex-col items-center text-center md:items-start md:text-left">
+                  <div className={`ml-9 md:ml-0 w-[calc(100%-2.25rem)] md:w-[calc(50%-3rem)] ${isEven ? 'md:pl-12' : 'md:pr-12'}`}>
+                    <div className="group relative bg-white/[0.02] border border-white/10 rounded-2xl p-4 sm:p-6 md:p-8 hover:bg-white/[0.04] transition-colors overflow-hidden flex flex-col items-center text-center md:items-start md:text-left">
                       {/* Hover flare */}
                       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                       
-                      <div className="flex flex-col items-center md:flex-row md:items-center justify-between gap-4 mb-4 w-full">
-                        <h3 className="text-2xl font-bold text-white group-hover:text-primary transition-colors">
+                      <div className="flex flex-col items-start justify-between gap-3 mb-4 w-full">
+                        <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-primary transition-colors">
                           {exp.role}
                         </h3>
                         <div className="inline-flex items-center text-xs font-medium text-accent bg-accent/10 px-3 py-1 rounded-full whitespace-nowrap">

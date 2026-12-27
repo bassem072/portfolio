@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Send, GitBranch, Users, FileText, Loader2, CheckCircle2, ArrowUpRight, ArrowUp, Phone } from "lucide-react";
+import { Mail, Send, FileText, Loader2, CheckCircle2, ArrowUpRight, ArrowUp, Phone } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { useState, useRef, FormEvent } from "react";
@@ -11,12 +11,15 @@ export function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [hasError, setHasError] = useState(false);
 
   const sendEmail = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formRef.current) return;
 
     setIsSubmitting(true);
+    setHasError(false);
+    setIsSuccess(false);
 
     const formData = new FormData(formRef.current);
     const userMessage = formData.get("message") as string;
@@ -52,8 +55,9 @@ export function Contact() {
           setTimeout(() => setIsSuccess(false), 5000);
         },
         (error) => {
-          console.error("FAILED...", error);
+          console.error("Contact submission failed", error);
           setIsSubmitting(false);
+          setHasError(true);
         }
       );
   };
@@ -68,11 +72,11 @@ export function Contact() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="max-w-6xl mx-auto bg-white/[0.02] border border-white/10 rounded-[3rem] p-8 md:p-16 relative overflow-hidden group"
+          className="max-w-6xl mx-auto bg-white/[0.02] border border-white/10 rounded-3xl p-4 sm:p-8 md:p-16 relative overflow-hidden group"
         >
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out" />
 
-          <div className="grid lg:grid-cols-2 gap-16 items-center relative z-10">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center relative z-10">
             {/* Left Column: Text & Socials */}
             <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary mb-8 backdrop-blur-md">
@@ -81,14 +85,14 @@ export function Contact() {
               </div>
 
               <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 font-[family-name:var(--font-space-grotesk)] tracking-tight">
-                Let's build the <br />
+                Let&apos;s build the <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                   next big thing.
                 </span>
               </h2>
 
               <p className="text-zinc-400 text-lg mb-8 max-w-md leading-relaxed">
-                Whether you need a fault-tolerant microservice architecture or a high-performance React frontend, I'm ready to bring my expertise to your engineering team.
+                Whether you need a fault-tolerant microservice architecture or a high-performance React frontend, I&apos;m ready to bring my expertise to your engineering team.
               </p>
 
               <div className="flex flex-col items-center lg:items-start gap-6 mb-12">
@@ -96,21 +100,21 @@ export function Contact() {
                   <div className="p-3 rounded-full bg-white/5 border border-white/10 group-hover/link:border-primary/50 group-hover/link:bg-primary/10 transition-all">
                     <Mail className="w-5 h-5 text-zinc-300 group-hover/link:text-primary transition-colors" />
                   </div>
-                  <span className="text-lg font-medium tracking-wide">bassemelsayd072@gmail.com</span>
+                  <span className="text-sm sm:text-lg font-medium break-all">bassemelsayd072@gmail.com</span>
                 </a>
-                <a href="tel:+201012781740" className="flex items-center gap-4 text-zinc-400 hover:text-white transition-colors w-fit group/link">
+                <a href="tel:+201090355994" className="flex items-center gap-4 text-zinc-400 hover:text-white transition-colors w-fit group/link">
                   <div className="p-3 rounded-full bg-white/5 border border-white/10 group-hover/link:border-primary/50 group-hover/link:bg-primary/10 transition-all">
                     <Phone className="w-5 h-5 text-zinc-300 group-hover/link:text-primary transition-colors" />
                   </div>
-                  <span className="text-lg font-medium tracking-wide">+20 101 278 1740</span>
+                  <span className="text-lg font-medium tracking-wide">+20 109 035 5994</span>
                 </a>
               </div>
 
               <div className="flex items-center justify-center lg:justify-start gap-4">
-                <a href="https://github.com/bassem072" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all hover:scale-110">
+                <a aria-label="GitHub profile" href="https://github.com/bassem072" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all hover:scale-110">
                   <FaGithub className="w-6 h-6" />
                 </a>
-                <a href="https://www.linkedin.com/in/bassem-elsayed-553599401/" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-primary hover:bg-primary/10 hover:border-primary/30 transition-all hover:scale-110">
+                <a aria-label="LinkedIn profile" href="https://www.linkedin.com/in/bassem-elsayed-553599401/" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-primary hover:bg-primary/10 hover:border-primary/30 transition-all hover:scale-110">
                   <FaLinkedin className="w-6 h-6" />
                 </a>
                 <a href="https://drive.google.com/file/d/1U1GR0N_iG6Uq7NaZH_DMHqj2kncLvU6D/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-accent hover:bg-accent/10 hover:border-accent/30 transition-all hover:scale-110" title="View Resume">
@@ -120,13 +124,14 @@ export function Contact() {
             </div>
 
             {/* Right Column: Contact Form */}
-            <div className="bg-black/40 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
+            <div className="bg-black/40 border border-white/10 rounded-2xl p-4 sm:p-8 backdrop-blur-xl">
               <form ref={formRef} onSubmit={sendEmail} className="flex flex-col gap-6">
                 <div>
                   <label htmlFor="user_name" className="block text-sm font-medium text-zinc-400 mb-2">Name</label>
                   <input
                     type="text"
                     name="user_name"
+                    autoComplete="name"
                     id="user_name"
                     required
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
@@ -138,6 +143,7 @@ export function Contact() {
                   <input
                     type="email"
                     name="user_email"
+                    autoComplete="email"
                     id="user_email"
                     required
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
@@ -146,10 +152,11 @@ export function Contact() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="user_phone" className="block text-sm font-medium text-zinc-400 mb-2">Phone Number</label>
+                    <label htmlFor="user_phone" className="block text-sm font-medium text-zinc-400 mb-2">Phone Number (optional)</label>
                     <input
                       type="tel"
                       name="user_phone"
+                      autoComplete="tel"
                       id="user_phone"
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
                       placeholder="+1 (555) 000-0000"
@@ -195,6 +202,8 @@ export function Contact() {
                     </span>
                   )}
                 </Button>
+                {hasError && <p role="alert" className="text-sm text-red-300">Message could not be sent. Please try again or <a className="underline" href="mailto:bassemelsayd072@gmail.com">send me an email directly</a>.</p>}
+                {isSuccess && <p role="status" className="text-sm text-green-300">Thanks for reaching out.</p>}
               </form>
             </div>
           </div>
@@ -226,7 +235,7 @@ export function Contact() {
             <div className="flex flex-wrap justify-center gap-16 md:gap-24">
               <div className="flex flex-col gap-5 text-center md:text-left">
                 <span className="text-white font-bold tracking-widest uppercase text-xs mb-2 opacity-50">Navigation</span>
-                <a href="#" className="text-zinc-400 hover:text-primary transition-colors flex items-center justify-center md:justify-start gap-2 group/link font-medium"><ArrowUpRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity text-primary -ml-5 group-hover/link:ml-0" /> Home</a>
+                <a href="#home" className="text-zinc-400 hover:text-primary transition-colors flex items-center justify-center md:justify-start gap-2 group/link font-medium"><ArrowUpRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity text-primary -ml-5 group-hover/link:ml-0" /> Home</a>
                 <a href="#skills" className="text-zinc-400 hover:text-primary transition-colors flex items-center justify-center md:justify-start gap-2 group/link font-medium"><ArrowUpRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity text-primary -ml-5 group-hover/link:ml-0" /> Skills</a>
                 <a href="#experience" className="text-zinc-400 hover:text-primary transition-colors flex items-center justify-center md:justify-start gap-2 group/link font-medium"><ArrowUpRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity text-primary -ml-5 group-hover/link:ml-0" /> Experience</a>
                 <a href="#projects" className="text-zinc-400 hover:text-primary transition-colors flex items-center justify-center md:justify-start gap-2 group/link font-medium"><ArrowUpRight className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity text-primary -ml-5 group-hover/link:ml-0" /> Projects</a>

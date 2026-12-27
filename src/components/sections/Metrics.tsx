@@ -4,10 +4,10 @@ import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 const metrics = [
-  { value: 90, suffix: "%+", label: "On-time Sprint Delivery" },
-  { value: 40, suffix: "%", label: "API Latency Reduction" },
-  { value: 30, suffix: "%", label: "Fewer Cross-Service Incidents" },
-  { value: 5, suffix: "+", label: "Years Production Experience" },
+  { value: 90, suffix: "%+", label: "On-time sprint delivery at Travolic" },
+  { value: 40, suffix: "%", label: "API response time improvement" },
+  { value: 30, suffix: "%", label: "Fewer cross-service incidents" },
+  { value: 5, suffix: "+", label: "Years of engineering experience" },
 ];
 
 function Counter({ from = 0, to, suffix, duration = 2 }: { from?: number, to: number, suffix: string, duration?: number }) {

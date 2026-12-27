@@ -44,7 +44,8 @@ export function CommandPalette() {
       <button
         onClick={() => setOpen(true)}
         className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 border border-white/20 shadow-2xl backdrop-blur-md text-white hover:bg-white/20 transition-all hover:scale-105"
-        title="Open Command Palette (Cmd+K)"
+        title="Open Command Palette (Ctrl/Cmd+K)"
+        aria-label="Open command palette"
       >
         <Search className="w-6 h-6" />
       </button>
@@ -75,7 +76,7 @@ export function CommandPalette() {
                     className="flex-1 h-14 bg-transparent outline-none border-none placeholder:text-zinc-500 text-lg"
                     autoFocus
                   />
-                  <button onClick={() => setOpen(false)} className="p-1 rounded-md hover:bg-white/10 text-zinc-500 hover:text-white transition-colors">
+                  <button aria-label="Close command palette" onClick={() => setOpen(false)} className="p-2 rounded-md hover:bg-white/10 text-zinc-500 hover:text-white transition-colors">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
@@ -105,7 +106,7 @@ export function CommandPalette() {
                       className="flex items-center px-4 py-3 rounded-lg cursor-pointer hover:bg-white/10 transition-colors aria-selected:bg-white/10"
                     >
                       <Code className="w-4 h-4 mr-3 text-green-400" />
-                      Experience & Skills
+                      Experience
                     </Command.Item>
                     <Command.Item 
                       onSelect={() => runCommand(() => document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' }))}

@@ -6,11 +6,20 @@ import { FaGithub } from "react-icons/fa";
 
 const projects = [
   {
+    title: "Travolic AI",
+    subtitle: "Applied AI & Travel Technology",
+    description: "Delivered and deployed AI workloads on AWS EKS within a travel technology platform, alongside hands-on technical leadership and distributed systems engineering.",
+    techs: ["Applied AI", "AWS EKS", "Node.js", "TypeScript"],
+    link: null,
+    github: null,
+    gradient: "from-primary/20 to-transparent",
+  },
+  {
     title: "Epouro",
     subtitle: "B2B SaaS Platform",
-    description: "Multi-tenant SaaS featuring a Stripe subscription lifecycle, referral engine, geographic zoning, and IBC classification. Complete end-to-end delivery.",
+    description: "Multi-tenant SaaS featuring a Stripe subscription lifecycle, referral engine, geographic zoning, and IBC classification. Technical delivery across core platform workflows.",
     techs: ["NestJS", "PostgreSQL", "Redis", "React", "Next.js"],
-    link: "#",
+    link: null,
     github: null,
     gradient: "from-[#00f3ff]/20 to-transparent",
   },
@@ -26,7 +35,7 @@ const projects = [
   {
     title: "E-Commerce Backend",
     subtitle: "Clean Architecture",
-    description: "Production-grade e-commerce backend built with SOLID principles. Features OAuth2/JWT RBAC, Swagger documentation, and 90%+ test coverage.",
+    description: "E-commerce backend built with SOLID principles. Features OAuth2/JWT RBAC, Swagger documentation, and 90%+ test coverage.",
     techs: ["NestJS", "OAuth2/JWT", "Jest", "Swagger"],
     link: null,
     github: "https://github.com/bassem072/nestjs-app",
@@ -73,7 +82,7 @@ export function Projects() {
             transition={{ delay: 0.2 }}
             className="mt-4 text-zinc-400 max-w-2xl text-lg"
           >
-            A selection of production-grade systems, from microservices to real-time messaging platforms.
+            Selected professional work and engineering projects, from applied AI to distributed systems and real-time messaging.
           </motion.p>
         </div>
 
@@ -103,7 +112,8 @@ export function Projects() {
                 <div className="flex items-center justify-center md:justify-start gap-3">
                   {project.github && (
                     <a 
-                      href={project.github} 
+                      href={project.github}
+                      aria-label={`View ${project.title} on GitHub`}
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="p-2 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
@@ -113,7 +123,8 @@ export function Projects() {
                   )}
                   {project.link && (
                     <a 
-                      href={project.link} 
+                      href={project.link}
+                      aria-label={`Visit ${project.title}`}
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="p-2 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
